@@ -128,6 +128,8 @@ def test_unit_of_arg(func_name, ureg):
     s = signature(func)
     p = s.parameters
     for i in p:
+        if i == "kwargs":
+            continue
         assert i in input_properties.keys()
 
 
