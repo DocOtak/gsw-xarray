@@ -33,6 +33,8 @@ def test_(func_name):
     n_args = len(signature(f).parameters)
     p = signature(f).parameters
     n_args = len([i for i in p.keys() if p[i].default is _empty])
+    if "kwargs" in p:
+        n_args -= 1
     if "axis" in p.keys():
         # needs >= 2 data
         data = [1, 2]

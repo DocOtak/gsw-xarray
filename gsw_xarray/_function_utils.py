@@ -10,6 +10,10 @@ def args_and_kwargs_to_kwargs(func, args, kwargs, add_defaults):
     if add_defaults:
         bound_args.apply_defaults()
     all_kwargs = bound_args.arguments
+    try:
+        del all_kwargs["kwargs"]
+    except KeyError:
+        ...
     return all_kwargs
 
 
@@ -19,7 +23,9 @@ def parameters_as_set(func):
     """
     s = signature(func)
     p = s.parameters
-    return set(p.keys())
+    return set(p.keys()) - {
+        "kwargs",
+    }
 
 
 def get_parameters_standard_name(func_name, parameters):
